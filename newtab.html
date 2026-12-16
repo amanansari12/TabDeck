@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="bg-layer" class="bg-layer" aria-hidden="true"></div>
+  <div id="clock-widget" class="clock-widget" hidden></div>
+  <main id="board" class="board" aria-label="Bookmark lists"></main>
+
+  <p id="empty-hint" class="empty-hint" hidden>
+    Hover over any column and click <strong>+</strong> to add a heading
+  </p>
+
+  <button
+    id="chrome-customize-btn"
+    class="corner-trigger is-top-right"
+    type="button"
+    title="Chrome Appearance Settings"
+    aria-label="Chrome Appearance Settings"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 20h9"></path>
+      <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+    </svg>
+  </button>
+
+  <button
+    id="bg-btn"
+    class="corner-trigger is-left"
+    type="button"
+    title="Change Background"
+    aria-label="Change Background"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+      <polyline points="21 15 16 10 5 21"></polyline>
+    </svg>
+  </button>
+
+  <button
+    id="settings-btn"
+    class="corner-trigger is-right"
+    type="button"
+    title="Layout & Backup Settings"
+    aria-label="Layout & Backup Settings"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="21" x2="4" y2="14"></line>
+      <line x1="4" y1="10" x2="4" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12" y2="3"></line>
+      <line x1="20" y1="21" x2="20" y2="16"></line>
+      <line x1="20" y1="12" x2="20" y2="3"></line>
+      <line x1="1" y1="14" x2="7" y2="14"></line>
+      <line x1="9" y1="8" x2="15" y2="8"></line>
+      <line x1="17" y1="16" x2="23" y2="16"></line>
+    </svg>
+  </button>
+
+  <div id="settings-modal" class="modal-backdrop" hidden>
+    <div class="modal-panel settings-modal-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-header">
+        <h2 id="settings-title">Settings</h2>
+        <button id="settings-close" class="icon-btn" type="button" aria-label="Close settings">&times;</button>
+      </div>
+
+      <div class="modal-section">
+        <label class="field-label" for="column-select">Grid Columns</label>
+        <div class="segmented-control" id="column-select" role="group" aria-label="Column count">
+          <button type="button" class="seg-btn" data-cols="auto">Auto (4–5)</button>
+          <button type="button" class="seg-btn" data-cols="4">4 Columns</button>
+          <button type="button" class="seg-btn" data-cols="5">5 Columns</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <label class="field-label" for="card-style-select">Heading &amp; Links Style</label>
+        <div class="segmented-control is-two" id="card-style-select" role="group" aria-label="Heading and links style">
+          <button type="button" class="seg-btn" data-card-style="glass">Frosted Glass</button>
+          <button type="button" class="seg-btn" data-card-style="transparent">Transparent</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="clock-header-row">
+          <span class="field-label">Clock</span>
+          <button
+            type="button"
+            id="clock-enabled-toggle"
+            class="switch-btn"
+            role="switch"
+            aria-checked="false"
+            aria-label="Toggle clock display"
+          >
+            <span id="clock-enabled-label" class="switch-label">Off</span>
+            <span class="switch-track" aria-hidden="true">
+              <span class="switch-thumb"></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="clock-cards-grid" id="clock-style-select" role="group" aria-label="Clock placement">
+          <button type="button" class="clock-card-btn" data-clock-style="bottom-pill">
+            <span class="clock-mini-screen is-bottom-pill" aria-hidden="true">
+              <span class="mini-indicator"></span>
+            </span>
+            <span class="clock-card-label">Bottom Pill</span>
+          </button>
+          <button type="button" class="clock-card-btn" data-clock-style="bottom-minimal">
+            <span class="clock-mini-screen is-bottom-minimal" aria-hidden="true">
+              <span class="mini-indicator"></span>
+            </span>
+            <span class="clock-card-label">Minimal</span>
+          </button>
+          <button type="button" class="clock-card-btn" data-clock-style="top-pill">
+            <span class="clock-mini-screen is-top-pill" aria-hidden="true">
+              <span class="mini-indicator"></span>
+            </span>
+            <span class="clock-card-label">Top Pill</span>
+          </button>
+          <button type="button" class="clock-card-btn" data-clock-style="ambient-sky">
+            <span class="clock-mini-screen is-ambient" aria-hidden="true">
+              <span class="mini-indicator"></span>
+            </span>
+            <span class="clock-card-label">Ambient</span>
+          </button>
+        </div>
+
+        <div id="clock-options-row" class="clock-options-row" hidden>
+          <div class="segmented-control is-two" id="clock-format-select" role="group" aria-label="Time format">
+            <button type="button" class="seg-btn" data-clock-format="12h">12h</button>
+            <button type="button" class="seg-btn" data-clock-format="24h">24h</button>
+          </div>
+          <button type="button" id="clock-date-toggle" class="pill-toggle-btn">Show Date</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <span class="field-label">Backup &amp; Restore</span>
+        <div class="backup-tile-grid">
+          <button id="backup-bookmarks-btn" class="backup-tile" type="button" title="Save your lists into Other Bookmarks → TabDeck">
+            <svg class="backup-tile-icon is-sky" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="backup-tile-text">
+              <span class="backup-tile-title">Bookmark Sync</span>
+              <span class="backup-tile-sub">Backup now</span>
+            </span>
+          </button>
+          <button id="restore-bookmarks-btn" class="backup-tile" type="button" title="Restore from Other Bookmarks → TabDeck">
+            <svg class="backup-tile-icon is-emerald" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span class="backup-tile-text">
+              <span class="backup-tile-title">Restore Lists</span>
+              <span class="backup-tile-sub">From bookmarks</span>
+            </span>
+          </button>
+          <button id="export-btn" class="backup-tile" type="button">
+            <svg class="backup-tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="backup-tile-text">
+              <span class="backup-tile-title">Export JSON</span>
+              <span class="backup-tile-sub">Download file</span>
+            </span>
+          </button>
+          <button id="import-btn" class="backup-tile" type="button">
+            <svg class="backup-tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span class="backup-tile-text">
+              <span class="backup-tile-title">Import JSON</span>
+              <span class="backup-tile-sub">Load backup</span>
+            </span>
+          </button>
+          <input id="import-file" type="file" accept="application/json" hidden>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bg-modal" class="modal-backdrop is-bottom-left" hidden>
+    <div class="modal-panel bg-modal-panel" role="dialog" aria-modal="true" aria-labelledby="bg-modal-title">
+      <div class="modal-header">
+        <h2 id="bg-modal-title">Background Wallpaper</h2>
+        <button id="bg-modal-close" class="icon-btn" type="button" aria-label="Close background picker">&times;</button>
+      </div>
+
+      <div class="modal-section">
+        <span class="field-label">Genres</span>
+        <div class="bg-presets" id="bg-preset-select" role="group" aria-label="Wallpaper genre">
+          <button type="button" class="bg-preset-btn" data-preset="nature">
+            <span class="bg-swatch swatch-nature" aria-hidden="true"></span>Nature
+          </button>
+          <button type="button" class="bg-preset-btn" data-preset="mountains">
+            <span class="bg-swatch swatch-mountains" aria-hidden="true"></span>Mountains
+          </button>
+          <button type="button" class="bg-preset-btn" data-preset="oceans">
+            <span class="bg-swatch swatch-oceans" aria-hidden="true"></span>Oceans
+          </button>
+          <button type="button" class="bg-preset-btn" data-preset="forest">
+            <span class="bg-swatch swatch-forest" aria-hidden="true"></span>Forest
+          </button>
+          <button type="button" class="bg-preset-btn" data-preset="skyline">
+            <span class="bg-swatch swatch-skyline" aria-hidden="true"></span>Skyline
+          </button>
+          <button type="button" class="bg-preset-btn" data-preset="cities">
+            <span class="bg-swatch swatch-cities" aria-hidden="true"></span>Cities
+          </button>
+          <button type="button" class="bg-preset-btn" data-preset="aurora">
+            <span class="bg-swatch swatch-aurora" aria-hidden="true"></span>Aurora
+          </button>
+          <button type="button" class="bg-preset-btn" data-preset="waves">
+            <span class="bg-swatch swatch-waves" aria-hidden="true"></span>Obsidian Silk
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <span class="field-label">Custom Wallpaper</span>
+        <div class="bg-custom-row">
+          <input id="bg-url-input" class="modal-input bg-url-input" type="text" placeholder="Paste HD image URL...">
+          <button id="bg-url-apply" class="btn-secondary" type="button">Apply</button>
+        </div>
+        <div class="modal-actions-row">
+          <button id="bg-upload-btn" class="btn-secondary" type="button">Upload Image</button>
+          <input id="bg-upload-input" type="file" accept="image/*" hidden>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="link-modal" class="modal-backdrop" hidden>
+    <form id="link-modal-form" class="modal-panel link-modal-panel" role="dialog" aria-modal="true" aria-labelledby="link-modal-title">
+      <div class="modal-header">
+        <div class="link-modal-title-group">
+          <h2 id="link-modal-title">Add link</h2>
+          <span id="link-modal-badge" class="link-modal-badge" hidden>Added</span>
+        </div>
+        <button id="link-modal-close" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-section">
+        <label class="field-label" for="link-url-input">Website URL</label>
+        <div class="url-input-wrap">
+          <span id="link-preview-icon" class="url-preview-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </span>
+          <input
+            id="link-url-input"
+            class="modal-input has-icon"
+            type="text"
+            placeholder="https://example.com"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <label class="field-label" for="link-title-input">Display Name <span class="label-optional">(optional)</span></label>
+        <input
+          id="link-title-input"
+          class="modal-input"
+          type="text"
+          placeholder="Auto-fetched from website if left blank"
+          autocomplete="off"
+        >
+      </div>
+
+      <p id="link-modal-error" class="form-error" hidden></p>
+
+      <div class="link-modal-footer">
+        <span id="link-modal-hint" class="modal-hint">Enter to add · Esc to close</span>
+        <div class="modal-actions-row">
+          <button id="link-modal-cancel" class="btn-secondary" type="button">Done</button>
+          <button id="link-modal-submit" class="btn-primary" type="submit">Add link</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div id="confirm-modal" class="modal-backdrop" hidden>
+    <div class="modal-panel confirm-modal-panel" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-desc">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title">Delete heading?</h2>
+        <button id="confirm-modal-close" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p id="confirm-modal-desc" class="confirm-desc"></p>
+      <div class="modal-actions-row confirm-actions">
+        <button id="confirm-modal-cancel" class="btn-secondary" type="button">Cancel</button>
+        <button id="confirm-modal-delete" class="btn-danger" type="button">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="recover-modal" class="modal-backdrop" hidden>
+    <div class="modal-panel confirm-modal-panel" role="alertdialog" aria-modal="true" aria-labelledby="recover-modal-title" aria-describedby="recover-modal-desc">
+      <div class="modal-header">
+        <h2 id="recover-modal-title">Previous Backup Found</h2>
+        <button id="recover-modal-close" class="icon-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p id="recover-modal-desc" class="confirm-desc"></p>
+      <div class="modal-actions-row confirm-actions">
+        <button id="recover-modal-decline" class="btn-secondary" type="button">No, Start Fresh</button>
+        <button id="recover-modal-accept" class="btn-primary" type="button">Yes, Recover</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="newtab.js"></script>
+</body>
+</html>

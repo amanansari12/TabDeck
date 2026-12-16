@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="natSky" x1="0%" y1="0%" x2="20%" y2="100%">
+      <stop offset="0%" stop-color="#071318"/>
+      <stop offset="55%" stop-color="#0d262b"/>
+      <stop offset="100%" stop-color="#143a35"/>
+    </linearGradient>
+    <radialGradient id="natSun" cx="62%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#10b981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="natWarm" cx="30%" cy="58%" r="45%">
+      <stop offset="0%" stop-color="#a3e635" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hill1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#11332e"/>
+      <stop offset="100%" stop-color="#091b1a"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c2422"/>
+      <stop offset="100%" stop-color="#061212"/>
+    </linearGradient>
+    <linearGradient id="hill3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#071716"/>
+      <stop offset="100%" stop-color="#030a0a"/>
+    </linearGradient>
+    <filter id="natMist" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="65"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.032"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#natSky)"/>
+  <rect width="3840" height="2160" fill="url(#natSun)"/>
+  <rect width="3840" height="2160" fill="url(#natWarm)"/>
+  <ellipse cx="1920" cy="1360" rx="1900" ry="200" fill="#34d399" opacity="0.14" filter="url(#natMist)"/>
+  <path d="M0 1440 Q 920 1180, 1980 1390 T 3840 1280 L 3840 2160 L 0 2160 Z" fill="url(#hill1)"/>
+  <path d="M0 1620 Q 1120 1390, 2240 1580 T 3840 1510 L 3840 2160 L 0 2160 Z" fill="url(#hill2)"/>
+  <path d="M0 1840 Q 980 1640, 2080 1820 T 3840 1740 L 3840 2160 L 0 2160 Z" fill="url(#hill3)"/>
+  <g fill="#a7f3d0" opacity="0.45">
+    <circle cx="880" cy="1520" r="3.5"/><circle cx="1340" cy="1460" r="2.8"/>
+    <circle cx="2420" cy="1480" r="3.2"/><circle cx="2910" cy="1560" r="2.5"/>
+    <circle cx="1760" cy="1610" r="3.0"/><circle cx="3220" cy="1410" r="2.8"/>
+  </g>
+  <rect width="3840" height="2160" filter="url(#grain)"/>
+</svg>

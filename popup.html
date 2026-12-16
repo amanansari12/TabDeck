@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Save to TabDeck</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <form id="save-form" class="popup-form">
+    <h1 class="popup-title">Save to TabDeck</h1>
+
+    <div class="field">
+      <label for="link-title">Title (optional)</label>
+      <input id="link-title" type="text" placeholder="Auto-fetched if left blank">
+    </div>
+
+    <div class="field">
+      <label for="link-url">URL</label>
+      <input id="link-url" type="text" placeholder="https://example.com" required>
+    </div>
+
+    <div class="field">
+      <label for="list-select">Heading</label>
+      <select id="list-select"></select>
+    </div>
+
+    <div id="new-list-fields" class="new-list-box" hidden>
+      <div class="field">
+        <label for="new-heading">New Heading</label>
+        <input id="new-heading" type="text" placeholder="e.g. Job Search" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="new-column">Column (1–5)</label>
+        <select id="new-column">
+          <option value="0">Column 1</option>
+          <option value="1">Column 2</option>
+          <option value="2">Column 3</option>
+          <option value="3">Column 4</option>
+          <option value="4">Column 5</option>
+        </select>
+      </div>
+    </div>
+
+    <p id="status-msg" class="status-msg" hidden></p>
+
+    <div class="popup-actions">
+      <button id="save-btn" type="submit" class="btn-save">Save Link</button>
+    </div>
+  </form>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

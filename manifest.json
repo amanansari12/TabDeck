@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "TabDeck — Custom New Tab Lists",
+  "version": "1.0.0",
+  "description": "Minimalist 4–5 column New Tab page to organize your bookmarks into custom lists.",
+  "permissions": [
+    "storage",
+    "favicon",
+    "activeTab",
+    "bookmarks"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:;"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "action": {
+    "default_title": "Save page to TabDeck",
+    "default_popup": "popup.html"
+  }
+}

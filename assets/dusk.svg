@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="duskSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b0d1a"/>
+      <stop offset="48%" stop-color="#1e1b3a"/>
+      <stop offset="78%" stop-color="#4a2545"/>
+      <stop offset="100%" stop-color="#191124"/>
+    </linearGradient>
+
+    <radialGradient id="horizonGlow" cx="50%" cy="68%" r="55%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.48"/>
+      <stop offset="42%" stop-color="#f43f5e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="ridge1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a1b3d"/>
+      <stop offset="100%" stop-color="#130d20"/>
+    </linearGradient>
+
+    <linearGradient id="ridge2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#171026"/>
+      <stop offset="100%" stop-color="#0b0814"/>
+    </linearGradient>
+
+    <linearGradient id="ridge3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b0814"/>
+      <stop offset="100%" stop-color="#050409"/>
+    </linearGradient>
+
+    <filter id="mist" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="45"/>
+    </filter>
+
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.032"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#duskSky)"/>
+  <rect width="3840" height="2160" fill="url(#horizonGlow)"/>
+
+  <ellipse cx="1920" cy="1420" rx="1800" ry="220" fill="#fb7185" opacity="0.18" filter="url(#mist)"/>
+
+  <path d="M0 1480 L540 1290 L1080 1440 L1660 1180 L2320 1420 L2960 1210 L3520 1390 L3840 1270 L3840 2160 L0 2160 Z"
+        fill="url(#ridge1)"/>
+  <path d="M0 1670 L680 1450 L1320 1630 L2040 1380 L2740 1620 L3380 1430 L3840 1560 L3840 2160 L0 2160 Z"
+        fill="url(#ridge2)"/>
+  <path d="M0 1860 L820 1660 L1580 1820 L2360 1620 L3120 1810 L3840 1650 L3840 2160 L0 2160 Z"
+        fill="url(#ridge3)"/>
+
+  <rect width="3840" height="2160" filter="url(#grain)"/>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="forSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050d0c"/>
+      <stop offset="55%" stop-color="#0b1f1c"/>
+      <stop offset="100%" stop-color="#123029"/>
+    </linearGradient>
+    <radialGradient id="forRay" cx="46%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#0d9488" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="beamBlur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="55"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.032"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#forSky)"/>
+  <rect width="3840" height="2160" fill="url(#forRay)"/>
+  <polygon points="1540,0 1980,0 2640,2160 1120,2160" fill="#5eead4" opacity="0.08" filter="url(#beamBlur)"/>
+  <polygon points="820,0 1160,0 1620,2160 440,2160" fill="#2dd4bf" opacity="0.06" filter="url(#beamBlur)"/>
+
+  <!-- Far misty ridge + pines -->
+  <path d="M0 1460 L220 1240 L440 1440 L680 1190 L920 1420 L1180 1160 L1440 1410 L1700 1180 L1960 1420 L2240 1150 L2520 1410 L2800 1170 L3080 1430 L3380 1210 L3660 1420 L3840 1300 L3840 2160 L0 2160 Z"
+        fill="#0b221e"/>
+  <ellipse cx="1920" cy="1540" rx="2000" ry="180" fill="#5eead4" opacity="0.1" filter="url(#beamBlur)"/>
+  <!-- Mid forest -->
+  <path d="M0 1640 L180 1360 L360 1620 L560 1310 L760 1610 L980 1290 L1200 1610 L1440 1330 L1680 1620 L1940 1280 L2200 1620 L2460 1320 L2720 1610 L2980 1300 L3260 1620 L3540 1360 L3840 1620 L3840 2160 L0 2160 Z"
+        fill="#071714"/>
+  <!-- Foreground silhouette -->
+  <path d="M0 1850 L240 1510 L480 1840 L760 1470 L1040 1840 L1340 1520 L1640 1850 L1960 1490 L2280 1850 L2620 1510 L2940 1850 L3280 1480 L3600 1840 L3840 1600 L3840 2160 L0 2160 Z"
+        fill="#040c0b"/>
+  <rect width="3840" height="2160" filter="url(#grain)"/>
+</svg>

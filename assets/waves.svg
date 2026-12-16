@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090a12"/>
+      <stop offset="50%" stop-color="#131629"/>
+      <stop offset="100%" stop-color="#0c111e"/>
+    </linearGradient>
+
+    <radialGradient id="orbA" cx="22%" cy="26%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.58"/>
+      <stop offset="50%" stop-color="#4f46e5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbB" cx="76%" cy="68%" r="52%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#be185d" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#be185d" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbC" cx="56%" cy="22%" r="44%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="silk1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#c084fc" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <linearGradient id="silk2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#090a12" stop-opacity="0.05"/>
+    </linearGradient>
+
+    <filter id="silkBlur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="85"/>
+    </filter>
+
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.035"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#base)"/>
+  <rect width="3840" height="2160" fill="url(#orbA)"/>
+  <rect width="3840" height="2160" fill="url(#orbB)"/>
+  <rect width="3840" height="2160" fill="url(#orbC)"/>
+
+  <path d="M-200 1560 C 780 960, 1620 1760, 2620 1040 C 3240 590, 3660 880, 4040 540 L 4040 2300 L -200 2300 Z"
+        fill="url(#silk1)" filter="url(#silkBlur)"/>
+  <path d="M-200 720 C 820 1240, 1860 520, 2820 1120 C 3340 1440, 3700 1120, 4040 1320 L 4040 2300 L -200 2300 Z"
+        fill="url(#silk2)" filter="url(#silkBlur)"/>
+
+  <rect width="3840" height="2160" filter="url(#grain)"/>
+</svg>
