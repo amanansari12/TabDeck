@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="tdBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1222"/>
+      <stop offset="55%" stop-color="#111d36"/>
+      <stop offset="100%" stop-color="#0a101d"/>
+    </linearGradient>
+    <radialGradient id="tdGlowTop" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26 24) rotate(42) scale(88)">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tdGlowBottom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(106 106) rotate(-135) scale(82)">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tdGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="tdGlassAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8ab4f8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#tdBg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#tdGlowTop)"/>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#tdGlowBottom)"/>
+  <rect x="3" y="3" width="122" height="122" rx="27" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+
+  <rect x="22" y="22" width="38" height="84" rx="10" fill="url(#tdGlass)" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.6"/>
+  <rect x="29" y="31" width="24" height="7" rx="3.5" fill="#8ab4f8"/>
+  <line x1="29" y1="45" x2="53" y2="45" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <rect x="29" y="53" width="6" height="6" rx="2" fill="#38bdf8"/>
+  <rect x="38" y="54" width="15" height="4" rx="2" fill="#f1f3f4" fill-opacity="0.9"/>
+
+  <rect x="29" y="67" width="6" height="6" rx="2" fill="#34d399"/>
+  <rect x="38" y="68" width="13" height="4" rx="2" fill="#f1f3f4" fill-opacity="0.78"/>
+
+  <rect x="29" y="81" width="6" height="6" rx="2" fill="#f472b6"/>
+  <rect x="38" y="82" width="15" height="4" rx="2" fill="#f1f3f4" fill-opacity="0.78"/>
+
+  <rect x="29" y="95" width="16" height="3.5" rx="1.75" fill="#ffffff" fill-opacity="0.35"/>
+
+  <rect x="68" y="22" width="38" height="54" rx="10" fill="url(#tdGlass)" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.6"/>
+  <rect x="75" y="31" width="22" height="7" rx="3.5" fill="#f1f3f4" fill-opacity="0.95"/>
+  <line x1="75" y1="45" x2="99" y2="45" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <rect x="75" y="53" width="6" height="6" rx="2" fill="#a78bfa"/>
+  <rect x="84" y="54" width="15" height="4" rx="2" fill="#f1f3f4" fill-opacity="0.88"/>
+
+  <rect x="75" y="64" width="16" height="3.5" rx="1.75" fill="#ffffff" fill-opacity="0.35"/>
+
+  <rect x="68" y="84" width="38" height="22" rx="9" fill="url(#tdGlassAccent)" stroke="#8ab4f8" stroke-opacity="0.65" stroke-width="1.6"/>
+  <path d="M87 90V100M82 95H92" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
